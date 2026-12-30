@@ -85,6 +85,8 @@ body{padding-top:0}[hidden]{display:none!important}
 @media(min-width:1280px){.tomaps{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,5vw,96px)}}
 /* the bar across the opening. On a computer it is the same beam as on the rest of the page; on touch screens it holds the logo, the list of sections and Instagram. */
 @media(min-width:600px) and (max-width:1023px){#enter span{white-space:normal;max-width:9.500em}#enter{font-size:28px}}
+
+@media(max-height:480px) and (min-width:600px){.show{min-height:300px}#enter{font-size:clamp(17px,2.7vw,26px);gap:16px}#enter span{max-width:11.4em;padding:3px 0 5px}.when{top:78px;left:max(20px,4vw);right:auto;text-align:left}}
 /* the close: the sun going down behind the mountains, then every way on */
 .close{background:#16213b;color:#fff}.dusk{display:block;width:100%;height:clamp(190px,21vw,380px);background:var(--ridge-field)}.close .in{display:grid;gap:28px;padding-block:32px calc(44px + var(--ot-bar,0px))}
 .close a{color:inherit;text-decoration:none}.sig{display:flex;align-items:center;gap:14px;font:700 20px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.13em;white-space:nowrap}.sig svg{height:56px;width:auto}.close nav{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.close ul{list-style:none;margin:0;padding:0}.close li a{display:flex;align-items:center;min-height:44px;font-size:17px;font-weight:600}.close li a:hover,.sig:hover{color:var(--lamp)}

@@ -16,3 +16,7 @@ body:has(.ot-desk) .topbar{display:none}.ot-desk .ot-title{cursor:pointer}.ot-de
 /* the bar and the strip hold still while one page changes to the other */
 @view-transition{navigation:auto}.ot-bar{view-transition-name:bar}.under.down{view-transition-name:under}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.under,.under ul{transition:none}}
+/* A phone on its side has the bar as a post at the top right, so words keep clear of it. On the maps the post already holds what the top bar holds. */
+body:has(.ot-side-by){--post:92px}body:has(.ot-side-by) :is(.people .t,.now .t,.tell,.close .in,.flip .t){padding-right:var(--post)}body:has(.ot-side-by) .ctl{margin-right:var(--post)}
+@media(max-width:799px){body.onmaps:has(.ot-side-by) .t{padding-right:var(--post)}}
+body:has(.ot-side-by).onmaps .topbar :is(.menu,.igtop){display:none}body.onmaps:has(.ot-side-by) footer{padding-right:var(--post)}
