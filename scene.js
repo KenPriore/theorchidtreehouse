@@ -120,13 +120,16 @@ const RPATH=[{at:3.5,dur:3.6,land:[417,522],inn:[[2090,210],[1400,120],[640,300]
  {at:4.5,dur:3.7,land:[463,522],inn:[[2120,120],[1500,40],[760,250],[463,500]],stay:8.4,out:[[463,500],[430,300],[160,250],[-160,150]],s:.76,face:1},
  {at:4,dur:6.4,inn:[[2100,300],[1400,190],[700,260],[-160,120]],s:.62}];
 function ravens(dt){const ok=S.scene==='street'&&(S.v===0||S.v===1)&&S.who!=='owl'&&S.zoom===0;
- if(!ok)RV.t=0;else if(reduce)RV.t=S.night>.15?0:9;else if(S.night>.15&&(RV.t<3.5||RV.t>19))RV.t=0;else RV.t=(RV.t+dt)%RVLOOP;
- const t=RV.t;RPATH.forEach((p,i)=>{const e=RV.el[i],a=t-p.at,sit=p.land&&a>=p.dur&&a<p.dur+p.stay,b=a-p.dur-(p.stay||0),out=p.out&&b>=0&&b<2.8,inn=a>=0&&a<p.dur,on=(sit||out||inn)&&!(reduce&&!sit);e.g.style.display=on?'':'none';if(!on)return;e.sit.style.display=sit?'':'none';e.fly.style.display=sit?'none':'';
+ if(!ok&&!RV.away&&RV.t>0&&!reduce&&S.scene==='street'){RV.away=true;RPATH.forEach((p,i)=>{const e=RV.el[i],a=RV.t-p.at,b=a-p.dur-(p.stay||0);e.esc=null;if(!p.land||a<0||b>=0)return;
+  const up=a>=p.dur,x=up?p.land[0]:e.x,y=up?p.land[1]-22:e.y,d=up?1.8:clamp((x+160)/560,1.3,3),vx=up?-60:e.vx,vy=up?-160:e.vy;e.esc={at:RV.t+(up?i*.18:0),d,fl:up?0:e.fl||0,path:[[x,y],[x+vx*d/3,y+vy*d/3],[x-(x+160)*.55,Math.min(y,330)-110],[-160,Math.min(y,330)-170]]}})}
+ if(RV.away){RV.t+=dt;if(!RPATH.some((p,i)=>{const e=RV.el[i],a=RV.t-p.at,b=a-p.dur-(p.stay||0);return e.esc?RV.t<e.esc.at+e.esc.d:a>dt&&(p.out?b>=0&&b<2.8:a<p.dur)})){RV.away=false;RV.t=0;RV.el.forEach(e=>e.esc=null)}}
+ else if(!ok)RV.t=0;else if(reduce)RV.t=S.night>.15?0:9;else if(S.night>.15&&(RV.t<3.5||RV.t>19))RV.t=0;else RV.t=(RV.t+dt)%RVLOOP;
+ const t=RV.t;RPATH.forEach((p,i)=>{const e=RV.el[i],a=t-p.at,esc=e.esc&&t>=e.esc.at?e.esc:null,sit=!esc&&p.land&&a>=p.dur&&a<p.dur+p.stay,b=a-p.dur-(p.stay||0),out=!e.esc&&p.out&&b>=0&&b<2.8,inn=esc?t<esc.at+esc.d:!(RV.away&&a<=dt)&&a>=0&&a<p.dur,on=(sit||out||inn)&&!(reduce&&!sit);e.g.style.display=on?'':'none';if(!on)return;e.sit.style.display=sit?'':'none';e.fly.style.display=sit?'none':'';
   if(sit){const u=a-p.dur,hop=u<.35?Math.sin(u/.35*Math.PI)*7:u>4&&u<4.3?Math.sin((u-4)/.3*Math.PI)*8:0,f=u<1?-1:p.face,call=i===0?(u>2.1&&u<2.4||u>2.7&&u<3):(u>5.4&&u<5.8),look=Math.sin(u*1.3+i*2)>.35?-10:Math.sin(u*.9+i)>.6?9:0;
    e.g.setAttribute('transform',`translate(${p.land[0]} ${p.land[1]-hop}) scale(${f*p.s} ${p.s})`);e.hd.setAttribute('transform',`rotate(${call?-16:look} 16 -38)`);e.jaw.setAttribute('transform',call?'rotate(20 30 -44)':'');return}
-  const path=out?p.out:p.inn,raw=out?b/2.8:a/p.dur,k=out?raw*raw*(1.6-.6*raw):p.land?1-Math.pow(1-raw,1.7):raw,[x,y]=bez(path,k),[x2,y2]=bez(path,Math.min(1,k+.01)),[x1,y1]=bez(path,Math.max(0,k-.01)),flare=p.land&&!out?ss(.78,1,raw):0;
+  const path=esc?esc.path:out?p.out:p.inn,raw=esc?(t-esc.at)/esc.d:out?b/2.8:a/p.dur,k=esc?raw:out?raw*raw*(1.6-.6*raw):p.land?1-Math.pow(1-raw,1.7):raw,[x,y]=bez(path,k),[x2,y2]=bez(path,Math.min(1,k+.01)),[x1,y1]=bez(path,Math.max(0,k-.01)),flare=esc?esc.fl*(1-ss(0,.3,raw)):p.land&&!out?ss(.78,1,raw):0;if(dt>0&&!esc){if(e.t===t-dt||Math.abs(t-dt-e.t)<1e-6){e.vx=(x-e.x)/dt;e.vy=(y-e.y)/dt}e.x=x;e.y=y;e.t=t;e.fl=flare}
   let tilt=Math.atan2(y2-y1,Math.abs(x2-x1)||1)*57.3;tilt=clamp(tilt,-38,30)*(1-flare)-26*flare;
-  const glide=!out&&flare===0&&Math.sin(t*1.9+i*2)>.45,fl=glide?.42:Math.cos((t+i*.23)*2*Math.PI*(out||flare>0?4.2:3)),wy=glide?.42:mix(-.62,1,(fl+1)/2);
+  const glide=!out&&!esc&&flare===0&&Math.sin(t*1.9+i*2)>.45,fl=glide?.42:Math.cos((t+i*.23)*2*Math.PI*(out||esc||flare>0?4.2:3)),wy=glide?.42:mix(-.62,1,(fl+1)/2);
   e.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${-p.s} ${p.s}) rotate(${tilt.toFixed(1)})`);e.w1.setAttribute('transform',`translate(0 -4) scale(1.2 ${(wy*1.4).toFixed(3)})`);e.w2.setAttribute('transform',`translate(0 -4) scale(1.2 ${(wy*1.25+.08).toFixed(3)})`)})}
 return ravens}}}
 function Room(stage,rc){
