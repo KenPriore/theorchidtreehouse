@@ -39,15 +39,13 @@ body{padding-top:0}[hidden]{display:none!important}
 .refs{list-style:none;margin:0;padding:0}.refs li{padding:14px 0 16px;border-top:2px solid var(--line)}.refs :is(a,b){font-weight:600;font-size:18px;line-height:1.3;text-decoration:none;display:inline-block}.refs a:hover{text-decoration:underline;text-decoration-thickness:2px}.refs span{display:block;font-size:15px;line-height:1.45;color:var(--ink-soft);margin-top:3px}
 .watch .fr{margin:clamp(44px,5vw,80px) 0 24px}
 .follow{padding-block:14px clamp(44px,5vw,72px);display:grid;gap:32px}.follow p{text-wrap:balance;margin-top:16px;font-size:clamp(20px,1.8vw,26px);line-height:1.35}
-.gly{fill:none;stroke:currentColor;stroke-width:2.1;width:26px;height:26px;flex:none}.gly .dot{fill:currentColor;stroke:none}
+
 .ig{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;color:inherit;text-decoration:none}.ig .qr{display:none}.ig .gly{width:56px;height:56px;display:block;margin:0 0 0 -4px}.ig b{display:block;font-size:clamp(24px,3vw,44px);line-height:1;margin-left:-.04em}.ig small{display:block;margin-top:8px;font-size:16px;line-height:1.2}.ig:hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
-.igtop{position:absolute;right:0;top:0;z-index:2;background:#fff;color:#263d36;display:flex;align-items:center;gap:10px;min-height:60px;padding:6px max(20px,4vw) 6px 18px;font-weight:600;font-size:15px;text-decoration:none}.igtop:hover{background:#f9e18d}.show[data-scene=room] .igtop{display:none}
-#insta{color:var(--ink)}#insta .qr{display:none}#insta p{display:none}#insta a{display:flex;align-items:center;justify-content:center;min-height:52px;background:#f9e18d;color:#26282c;font-weight:700;text-decoration:none;padding:0 16px}
-body>#insta{display:none}
+
 @media(min-width:1100px) and (hover:hover){.ig .qr{display:block;flex:none}#insta .qr{display:block;margin:0 auto}#insta p{display:block;margin:14px 0;color:#26282c;font-size:15px;line-height:1.4}}
 /* the bar waits until the opening is behind you */
 .ot-root{transition:opacity .35s,visibility .35s}body.at-top .ot-root:not(.ot-desk):not(.ot-has){opacity:0;visibility:hidden}
-@media(max-width:599px){.igtop span{display:none}.igtop{padding-right:16px}.when{top:74px}.show{--band:196px}.acts{flex-wrap:wrap;align-content:center;gap:16px 0}#enter{width:100%;gap:20px;font-size:27px}.stones{height:104px}#enter span{white-space:normal}.eras{flex:1 0 100%;margin:0;gap:20px}.eras [data-era]{font-size:18px}.track{flex:1;width:auto}#pause{margin-right:-16px}[data-scene=room] #enter{width:auto;font-size:23px;gap:18px}#leave{margin-left:auto;width:78px;white-space:normal;text-align:right;font-size:15px!important}}
+@media(max-width:599px){.when{top:74px}.show{--band:196px}.acts{flex-wrap:wrap;align-content:center;gap:16px 0}#enter{width:100%;gap:20px;font-size:27px}.stones{height:104px}#enter span{white-space:normal}.eras{flex:1 0 100%;margin:0;gap:20px}.eras [data-era]{font-size:18px}.track{flex:1;width:auto}#pause{margin-right:-16px}[data-scene=room] #enter{width:auto;font-size:23px;gap:18px}#leave{margin-left:auto;width:78px;white-space:normal;text-align:right;font-size:15px!important}}
 @media(max-height:480px){.when{top:12px;left:auto;right:max(20px,4vw);text-align:right}#yr{font-size:56px}.show{--band:84px}.porch .roof{height:34px}.dr{width:36px;height:56px}.dr::after{bottom:-10px;height:5px}#enter{font-size:26px;gap:18px}.acts{gap:0 22px}.track{width:80px}.step>div{padding:12px 16px 14px}.step h3{font-size:30px}.step p{font-size:15px;line-height:1.4}}
 @media(min-width:760px){  .reel .refs li:last-child{border-bottom:2px solid var(--line)}.refs.two{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,64px)}.follow{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}.name{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:end}.now{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.now .t{padding:48px max(20px,4vw)}.step{padding-bottom:calc(var(--ot-bar,0px) + 6vh)}}
 /* the figures in the street */
@@ -84,10 +82,7 @@ body>#insta{display:none}
 @media(min-width:700px) and (max-width:1279px){.tomaps li a{gap:12px;font-size:14px}.tomaps b{--k:.8;width:calc(var(--d)*.8);height:calc(var(--d)*.8);font-size:calc(var(--d)*.25)}.tomaps strong{font-size:16px}.tomaps span{white-space:nowrap}}
 @media(min-width:1280px){.tomaps{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,5vw,96px)}}
 /* the bar across the opening. On a computer it is the same beam as on the rest of the page; on touch screens it holds the logo, the list of sections and Instagram. */
-.topbar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:stretch;min-height:60px;background:#fff;color:#263d36;border-bottom:6px solid var(--fir)}.show .topbar .mark,.topbar .igtop{position:static;background:none}.topbar .mark{display:flex;align-items:center;white-space:nowrap;text-decoration:none}
-.menu{margin-left:auto;display:flex;align-items:center;gap:8px;padding:0 14px;border:0;background:none;color:inherit;font:600 15px/1.2 Archivo,Arial,sans-serif;cursor:pointer;white-space:nowrap}.menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}.menu:hover{background:var(--lamp)}
-body:has(.ot-desk) .topbar{display:none}.ot-desk .ot-title{cursor:pointer}.ot-desk .ot-tabs{justify-content:center}.ot-desk .ot-tab .ot-i,.ot-desk .ot-tab:first-child{display:none!important}.ot-desk .ot-tab.ot-tab[aria-pressed=true]{background:var(--lamp);color:#26282c}
-.menu svg{flex:none}@media(max-width:599px){.menu svg{display:none}.menu{padding:0 12px}}@media(min-width:600px) and (max-width:1023px){#enter span{white-space:normal;max-width:9.500em}#enter{font-size:28px}}
+@media(min-width:600px) and (max-width:1023px){#enter span{white-space:normal;max-width:9.500em}#enter{font-size:28px}}
 /* the close: the sun going down behind the mountains, then every way on */
 .close{background:#16213b;color:#fff}.dusk{display:block;width:100%;height:clamp(190px,21vw,380px);background:var(--ridge-field)}.close .in{display:grid;gap:28px;padding-block:32px calc(44px + var(--ot-bar,0px))}
 .close a{color:inherit;text-decoration:none}.sig{display:flex;align-items:center;gap:14px;font:700 20px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.13em;white-space:nowrap}.sig svg{height:56px;width:auto}.close nav{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.close ul{list-style:none;margin:0;padding:0}.close li a{display:flex;align-items:center;min-height:44px;font-size:17px;font-weight:600}.close li a:hover,.sig:hover{color:var(--lamp)}
@@ -98,3 +93,7 @@ body:has(.ot-desk) .topbar{display:none}.ot-desk .ot-title{cursor:pointer}.ot-de
 /* the video on the left; its heading, text and the other videos share one column on the right, as tall as the picture */
 @media(min-width:900px){.reel{grid-template:auto 1fr/minmax(0,7fr) minmax(0,5fr);gap:24px clamp(28px,4vw,64px)}.reel .play1{grid-area:1/1/3/2}.reel .top{grid-area:1/2;gap:18px}.reel .top h2{margin-top:-.14em}.reel .refs{grid-area:2/2;align-self:end}.reel .refs li:last-child{padding-bottom:14px}.art{aspect-ratio:auto;height:0;min-height:300px}}
 .cap small{text-wrap:balance}@media(min-width:1500px){.reel{grid-template-columns:1fr 1fr}.art{min-height:400px}}
+
+/* room for the strip under the bar */
+#neighborhoods,.stage{scroll-margin-top:calc(var(--ot-top,0px) + var(--strip))}
+@media(min-width:1000px){.stage canvas{height:min(calc(100svh - var(--ot-top,0px) - var(--strip) - 100px),820px)}}
