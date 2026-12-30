@@ -19,10 +19,12 @@ const nav=OrchidNav.create({title:'ORCHID TREE',chip:false,mark:$('.topbar .mark
 views:[['top','The opening','home'],['enchanted','Enchanted Homes'],['neighborhoods','Neighborhoods'],['people','People'],['roofs','Roofs'],['advertisement','1958 ad'],['saved','2017 fight'],['read','Watch and read']].map(([id,label,icon])=>({id,label,icon:icon||'sections'})),
 actions:[{id:'maps',label:'Maps',icon:'map',onClick:()=>home?leave('maps.html'):onMap('top')}],sheets:[{id:'insta',label:'Instagram',icon:'instagram',adopt:'#insta',skin:false}]});
 const t=$('.ot-title');t.setAttribute('role','link');t.tabIndex=0;t.setAttribute('aria-label','Orchid Tree, back to the opening');t.onclick=()=>section('top');t.onkeydown=e=>{if(e.key=='Enter')section('top')};
-$('.menu').onclick=()=>nav.open('where');
+/* phones, foldables and tablets: the bar's own button opens the list under it, and a second tap or a tap outside closes it */
+const menu=$('.menu'),root=$('.ot-root'),isOpen=()=>root.classList.contains('ot-has');menu.onclick=()=>isOpen()?nav.close():nav.open('where');
+new MutationObserver(()=>{const o=String(isOpen());if(menu.getAttribute('aria-expanded')==o)return;menu.setAttribute('aria-expanded',o);if(o=='false'&&document.activeElement==document.body)menu.focus({preventScroll:true})}).observe(root,{attributeFilter:['class']});menu.setAttribute('aria-expanded','false');
+addEventListener('pointerdown',e=>{if(isOpen()&&!$('.ot-desk')&&!e.target.closest('.ot-root,.menu'))nav.close()},true);
+if(!home)$('.mapl').setAttribute('aria-current','page');
 addEventListener('click',e=>{
-/* on touch screens the Instagram button goes straight to the profile; on a computer it opens the panel with the code */
-if(!$('.ot-desk')&&e.target.closest('.ot-root .ot-cell[data-id=insta]')){e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');a.href='https://www.instagram.com/orchidtree.ps/';a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();return}
 if(home||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a)return;
-if(a.dataset.place){e.preventDefault();onMap(a.dataset.place)}else if(a.getAttribute('href').startsWith('index.html')){e.preventDefault();leave(a.getAttribute('href'))}},true);
+if(a.classList.contains('mapl')){e.preventDefault();onMap('top')}else if(a.dataset.place){e.preventDefault();onMap(a.dataset.place)}else if(a.getAttribute('href').startsWith('index.html')){e.preventDefault();leave(a.getAttribute('href'))}},true);
 return{nav,strip:{set,arrive,mark}}};

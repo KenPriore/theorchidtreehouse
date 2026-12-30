@@ -46,7 +46,7 @@ body{padding-top:0}[hidden]{display:none!important}
 
 @media(min-width:1100px) and (hover:hover){.ig .qr{display:block;flex:none}#insta .qr{display:block;margin:0 auto}#insta p{display:block;margin:14px 0;color:#26282c;font-size:15px;line-height:1.4}}
 /* the bar waits until the opening is behind you */
-.ot-root{transition:opacity .35s,visibility .35s}body.at-top .ot-root:not(.ot-desk):not(.ot-has){opacity:0;visibility:hidden}
+.ot-root{transition:opacity .35s,visibility .35s}
 @media(max-width:599px){.when{top:74px}.show{--band:196px}.acts{flex-wrap:wrap;align-content:center;gap:16px 0}#enter{width:100%;gap:20px;font-size:27px}.stones{height:104px}#enter span{white-space:normal}.eras{flex:0 1 300px;margin:0}.track{flex:1;width:auto}[data-scene=room] #enter{width:auto;font-size:23px;gap:18px}#leave{margin-left:auto;width:78px;white-space:normal;text-align:right;font-size:15px!important}}
 @media(max-height:480px){.when{top:12px;left:auto;right:max(20px,4vw);text-align:right}#yr{font-size:56px}.show{--band:84px}.porch .roof{height:34px}.dr{width:36px;height:56px}.dr::after{bottom:-10px;height:5px}#enter{font-size:26px;gap:18px}.acts{gap:0 22px}.step>div{padding:12px 16px 14px}.step h3{font-size:30px}.step p{font-size:15px;line-height:1.4}}
 @media(min-width:760px){  .reel .refs li:last-child{border-bottom:2px solid var(--line)}.refs.two{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,64px)}.follow{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}.name{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:end}.now{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.now .t{padding:48px max(20px,4vw)}.step{padding-bottom:calc(var(--ot-bar,0px) + 6vh)}}
@@ -64,9 +64,7 @@ body{padding-top:0}[hidden]{display:none!important}
 @media(max-aspect-ratio:1/1){.step{align-items:flex-start;padding:0}.step>div{position:sticky;top:calc(var(--ot-top,0px) + 20px)}}
 @media(min-aspect-ratio:1/1){.step{justify-content:flex-end}}
 #yr{transition:opacity .9s}#yr.gone{opacity:0}
-@media(max-height:480px){.igtop{display:none}}
 .ig .qr{width:205px;height:205px}#insta .qr{width:205px;height:205px;image-rendering:pixelated}.ig .qr{image-rendering:pixelated}
-@media(max-height:500px) and (min-width:600px){main .in,footer.in{padding-right:96px}}
 .tall{display:grid;gap:24px;padding:56px 0 64px}.tall video{display:block;width:min(100%,46svh);min-width:min(100%,300px);height:auto;aspect-ratio:9/16;background:#16213b}.tall h3{font-size:clamp(28px,3.3vw,48px);line-height:1.05;margin-bottom:12px}.tall p{font-size:17px;line-height:1.5;max-width:36em}
 @media(min-width:700px){.tall{grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}.tall video{width:clamp(280px,46svh,440px)}}
 #enchanted{scroll-margin-top:var(--ot-top,0px)}

@@ -1,9 +1,21 @@
 /* The main bar, the same on the story and the maps, and the strip of neighborhoods that slides down from under it while the neighborhoods are in use. */
-.topbar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:stretch;min-height:60px;background:#fff;color:#263d36;border-bottom:6px solid var(--fir)}.topbar .mark,.topbar .igtop{position:static;background:none}.topbar .mark{display:flex;align-items:center;white-space:nowrap;text-decoration:none;padding:6px 20px 6px max(20px,4vw);z-index:2}
-.igtop{position:absolute;right:0;top:0;z-index:2;background:#fff;color:#263d36;display:flex;align-items:center;gap:10px;min-height:60px;padding:6px max(20px,4vw) 6px 18px;font-weight:600;font-size:15px;text-decoration:none}.igtop:hover{background:#f9e18d}@media(max-width:599px){.igtop span{display:none}.igtop{padding-right:16px}}
+
+:root{--main:66px;--fold:6px}@media(max-height:500px){:root{--main:50px;--fold:4px}}
+html:not(:has(.ot-desk)){--ot-top:var(--main)!important;--ot-right:0px!important;--ot-bottom:0px!important;--ot-bar:0px!important}
+.topbar{position:fixed;left:0;right:0;top:0;z-index:31;display:flex;align-items:stretch;height:var(--main);background:var(--ground);color:var(--ink);border-bottom:var(--fold) solid var(--fir)}
+.topbar>*{display:flex;align-items:center;padding:0 14px;border:0;background:none;color:inherit;font:600 15px/1.2 Archivo,Arial,sans-serif;text-decoration:none;white-space:nowrap}
+.topbar .mark{position:static;background:none;color:inherit;margin-right:auto;padding:0 12px 0 max(20px,4vw)}.topbar .mark svg.logo{width:auto;height:min(46px,calc(var(--main) - 14px))}
+.topbar .igtop{gap:10px;padding-right:max(20px,4vw)}.topbar :is(.menu,.mapl,.igtop):hover,.topbar .menu[aria-expanded=true]{background:var(--lamp);color:#26282c}.topbar .mapl[aria-current]{background:var(--lamp);color:#26282c}
+.topbar :focus-visible{outline-offset:-3px;box-shadow:none}
+@media(max-width:599px){.topbar .mark{padding-left:12px;padding-right:4px;font-size:clamp(11.5px,3.5vw,15px)!important;letter-spacing:.08em!important}.topbar .igtop span,.topbar .menu svg{display:none}.topbar>*{padding:0 10px}.topbar .igtop{padding:0 14px 0 10px}}
 .gly{fill:none;stroke:currentColor;stroke-width:2.1;width:26px;height:26px;flex:none}.gly .dot{fill:currentColor;stroke:none}
-.menu{margin-left:auto;display:flex;align-items:center;gap:8px;padding:0 14px;border:0;background:none;color:inherit;font:600 15px/1.2 Archivo,Arial,sans-serif;cursor:pointer;white-space:nowrap}.menu svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2}.menu:hover{background:var(--lamp)}@media(max-width:599px){.menu svg{display:none}.menu{padding:0 12px}}
-body:has(.ot-desk) .topbar{display:none}.ot-desk .ot-title{cursor:pointer}.ot-desk .ot-tabs{justify-content:center}.ot-desk .ot-tab .ot-i,.ot-desk .ot-tab:first-child{display:none!important}.ot-desk .ot-tab.ot-tab[aria-pressed=true]{background:var(--lamp);color:#26282c}
+.menu{gap:8px;cursor:pointer}.menu svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+body:has(.ot-desk) .topbar{display:none}
+/* the list of sections drops down from the bar */
+.ot-root:not(.ot-desk) .ot-bar{display:none}
+.ot-root:not(.ot-desk) .ot-sheet.ot-sheet{top:var(--main);bottom:auto;left:auto;right:0;width:min(396px,100%);height:auto;max-height:calc(100svh - var(--main));animation-name:ot-down}.ot-root:not(.ot-desk) .ot-sheet .ot-roofline{display:none}.ot-root:not(.ot-desk) .ot-sheet.ot-sheet .ot-top{margin-top:0}
+.ot-root:not(.ot-desk) .ot-sheet.ot-sheet .ot-body{display:block;max-height:calc(100svh - var(--main) - 44px)}
+.ot-desk .ot-title{cursor:pointer}.ot-desk .ot-tabs{justify-content:center}.ot-desk .ot-tab .ot-i,.ot-desk .ot-tab:first-child{display:none!important}.ot-desk .ot-tab.ot-tab[aria-pressed=true]{background:var(--lamp);color:#26282c}
 #insta{color:var(--ink)}#insta .qr,#insta p{display:none}#insta a{display:flex;align-items:center;justify-content:center;min-height:52px;background:#f9e18d;color:#26282c;font-weight:700;text-decoration:none;padding:0 16px}body>#insta{display:none}
 @media(min-width:1100px) and (hover:hover){#insta .qr{display:block;margin:0 auto;width:205px;height:205px;image-rendering:pixelated}#insta p{display:block;margin:14px 0;font-size:15px;line-height:1.4}}
 :root{--strip:46px}
@@ -12,11 +24,7 @@ body:has(.ot-desk) .topbar{display:none}.ot-desk .ot-title{cursor:pointer}.ot-de
 .under ul::-webkit-scrollbar{display:none}.under.down{visibility:visible;transition:none}.under.down ul{transform:none;pointer-events:auto}.under.set,.under.set ul{transition:none}
 .under li{flex:none;display:flex}.under a{display:flex;align-items:center;gap:8px;padding:0 14px;color:inherit;text-decoration:none;white-space:nowrap}.under a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.under a[aria-current]{background:var(--lamp);color:#26282c;font-weight:700}
 .under i{width:12px;height:12px;background:var(--c);box-shadow:0 0 0 1.5px var(--ground)}.under a:focus-visible{outline-offset:-3px;box-shadow:none}
-.onmaps .under{position:sticky}.onmaps .topbar{position:relative;z-index:31}body:has(.ot-side-by) .under{right:var(--ot-right,0px)}
+.onmaps .under{position:sticky}
 /* the bar and the strip hold still while one page changes to the other */
-@view-transition{navigation:auto}.ot-bar{view-transition-name:bar}.under.down{view-transition-name:under}
+@view-transition{navigation:auto}.ot-bar,.topbar{view-transition-name:bar}.under.down{view-transition-name:under}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.under,.under ul{transition:none}}
-/* A phone on its side has the bar as a post at the top right, so words keep clear of it. On the maps the post already holds what the top bar holds. */
-body:has(.ot-side-by){--post:92px}body:has(.ot-side-by) :is(.people .t,.now .t,.tell,.close .in,.flip .t){padding-right:var(--post)}body:has(.ot-side-by) .ctl{margin-right:var(--post)}
-@media(max-width:799px){body.onmaps:has(.ot-side-by) .t{padding-right:var(--post)}}
-body:has(.ot-side-by).onmaps .topbar :is(.menu,.igtop){display:none}body.onmaps:has(.ot-side-by) footer{padding-right:var(--post)}
