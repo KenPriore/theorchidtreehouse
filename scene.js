@@ -10,7 +10,7 @@ const PALMS=[[1330,440,80,200,'midB',.05],[1412,360,115,235,'midA',.1],[1478,305
 const STARS=Array.from({length:70},(_,i)=>[(i*733.7)%2000,(i*i*37.3)%330-40,1+i%3*.7]);
 const DOOR=[570,832];
 function Street(stage,sc,shim){
-let clock=0;const S={up:0,sky:0,v:0,hour:10,sun:0,night:0,zoom:0,peek:0,ajar:0,lights:0,car:'fiat',scene:'street',who:'',arch:0};
+let clock=0;const S={up:0,side:0,sky:0,v:0,hour:10,sun:0,night:0,zoom:0,peek:0,ajar:0,lights:0,car:'fiat',scene:'street',who:'',arch:0};
 const orb=()=>{const h=S.hour,day=h>=6&&h<18,sky=S.sky,side=clamp((sky-130)/90),x0=mix(900,1090,side),y0=sky<0?Math.max(150+sky*.6,-260):Math.max(150,Math.min(225,sky+36));
  if(!day){const a=((h+6)%24)/12;return{day,x:sky<0?mix(640,1090,a):mix(mix(850,1010,side),1270,a),y:sky<0?mix(sky-40,318,a**1.25):mix(sky-20,318,a**2)}}
  if(h<10){const a=1-(1-clamp((h-6.2)/3.8))**2;return{day,x:mix(x0-160,x0,a),y:mix(sky-60,y0,a)}}
@@ -19,22 +19,27 @@ const mainCx=sc.getContext('2d'),layer=document.createElement('canvas'),tone=doc
 function arch(a){cx.save();cx.globalAlpha=a;cx.fillStyle='#e9e2dc';cx.fillRect(684,716,86,232);cx.strokeStyle='#d3cbc6';cx.lineWidth=1.5;for(let x=694;x<770;x+=11){cx.beginPath();cx.moveTo(x,717);cx.lineTo(x,947);cx.stroke()}
  const p=new Path2D('M690 864V738Q758 750 758 864Z');cx.fillStyle='#6fb4b4';cx.fill(p);cx.save();cx.clip(p);cx.fillStyle='#3f7f80';for(const[x,y,r]of[[712,790,7],[728,812,8],[742,838,7],[704,832,8],[720,848,6]]){cx.beginPath();cx.ellipse(x,y,r,r*.6,.6,0,7);cx.fill()}cx.restore();cx.strokeStyle='#fff';cx.lineWidth=6;cx.stroke(p);cx.restore()}
 function sprite(im,x,base,top,s,trunkTop){// foot buried, crown at "top"
- cx.save();cx.beginPath();cx.rect(-600,-3000,3600,3000+base);cx.clip();const w=im.width*s,h=im.height*s;cx.drawImage(im,x-w/2,top-trunkTop*s,w,h);cx.restore()}
-function fade(n,a,dx=0,dy=0){if(a<=0)return;cx.globalAlpha=a;cx.drawImage(IM[n],AT[n][0]+dx,AT[n][1]+dy);cx.globalAlpha=1}
+ cx.save();cx.beginPath();cx.rect(-1200,-3000,4400,3000+base);cx.clip();const w=im.width*s,h=im.height*s;cx.drawImage(im,x-w/2,top-trunkTop*s,w,h);cx.restore()}
+function fade(n,a,dx=0,dy=0){if(a<=0)return;cx.globalAlpha=a;let tree=false;const im=IM[n],y=AT[n][1]+dy;
+ if(S.side>0){const h=im.height,flip=(x0,w,edge,dir)=>{/* tiles that mirror each other, so every seam meets */for(let i=0;i*w<S.side;i++){const at=dir<0?edge-(i+1)*w:edge+i*w;cx.save();if(i%2)cx.translate(at,0);else{cx.translate(at+w,0);cx.scale(-1,1)}cx.drawImage(im,x0,0,w,h,0,y,w+.6,h);cx.restore()}};
+  if(n==='back'){flip(0,460,0,-1);flip(1570,430,2000,1);tree=true}
+  if(n==='front'||n==='front58'){flip(0,290,0,-1);flip(1740,260,2000,1)}
+  if(n==='house'||n==='house58'){for(let i=Math.ceil(S.side/256);i>0;i--)cx.drawImage(im,0,0,256,h,-256*i,y+17.5*i,256.6,h);/* the roof goes on falling away to the left */flip(1720,280,2000,1)}}
+ cx.drawImage(im,AT[n][0]+dx,y);if(tree)cx.drawImage(IM.tree,1700,y+58,500,454);/* one more tree over the seam */cx.globalAlpha=1}
 function grad(y0,y1,stops){const g=cx.createLinearGradient(0,y0,0,y1);stops.forEach(([k,c])=>g.addColorStop(k,c));return g}
 const STARS=Array.from({length:70},(_,i)=>[(i*733.7)%2000,(i*i*37.3)%330-40,1+i%3*.7]);
-function drawStreet(){const W=Math.round(Math.min(stage.clientWidth*Math.min(devicePixelRatio,2),2000)),U=Math.round(S.up*W/2000),H=Math.round(W*941/1672)+U;if(sc.width!==W||sc.height!==H){for(const c of[sc,layer,tone]){c.width=W;c.height=H}sc.style.height=100*H/(H-U)+'%';sc.style.top=-100*U/(H-U)+'%'}cx=mainCx;
+function drawStreet(){const W=Math.round(Math.min(stage.clientWidth*Math.min(devicePixelRatio,2),2000)),U=Math.round(S.up*W/2000),H=Math.round(W*941/1672)+U,X=Math.round(S.side*W/2000),T=W+2*X;if(sc.width!==T||sc.height!==H){for(const c of[sc,layer,tone]){c.width=T;c.height=H}sc.style.width=100*T/W+'%';sc.style.left=-100*X/W+'%';sc.style.height=100*H/(H-U)+'%';sc.style.top=-100*U/(H-U)+'%'}cx=mainCx;
  const v=S.v,z=S.zoom,k=1+10*Math.pow(ss(.1,1,z),2),f=W/2000;
- cx.setTransform(f*k,0,0,f*k,DOOR[0]*f*(1-k),DOOR[1]*f*(1-k)+U);
- cx.fillStyle=grad(0,560,[[0,'#46afbd'],[1,'#7accd0']]);cx.fillRect(0,-S.up,2000,1126+S.up);
- cx.globalAlpha=S.sun;cx.fillStyle=grad(0,470,[[0,'#6a5f9e'],[.45,'#d9738a'],[1,'#f9b873']]);cx.fillRect(0,-S.up,2000,700+S.up);
- const tw=1-ss(7.1,8.8,Math.abs(S.hour-12)),mx=(a,b)=>`rgb(${[0,1,2].map(i=>Math.round(mix(a[i],b[i],tw)))})`;cx.globalAlpha=S.night;cx.fillStyle=grad(0,400,[[0,mx([13,25,50],[38,66,122])],[.5,mx([27,46,84],[92,122,182])],[1,mx([48,70,116],[206,176,204])]]);cx.fillRect(0,-S.up,2000,700+S.up);cx.globalAlpha=S.night*tw;cx.fillStyle='#fffaf0';cx.beginPath();cx.arc(1300,74,4,0,7);cx.fill();cx.globalAlpha=S.night*(1-tw*.75);cx.fillStyle='#fff6df';for(const[a,b,r]of STARS){cx.beginPath();cx.arc(a,b,r,0,7);cx.fill();if(S.up>40){cx.beginPath();cx.arc((a+410)%2000,-((b+40)/330*S.up),r,0,7);cx.fill()}}cx.globalAlpha=1;
+ cx.setTransform(f*k,0,0,f*k,DOOR[0]*f*(1-k)+X,DOOR[1]*f*(1-k)+U);
+ cx.fillStyle=grad(0,560,[[0,'#46afbd'],[1,'#7accd0']]);cx.fillRect(-S.side,-S.up,2000+2*S.side,1126+S.up);
+ cx.globalAlpha=S.sun;cx.fillStyle=grad(0,470,[[0,'#6a5f9e'],[.45,'#d9738a'],[1,'#f9b873']]);cx.fillRect(-S.side,-S.up,2000+2*S.side,700+S.up);
+ const tw=1-ss(7.1,8.8,Math.abs(S.hour-12)),mx=(a,b)=>`rgb(${[0,1,2].map(i=>Math.round(mix(a[i],b[i],tw)))})`;cx.globalAlpha=S.night;cx.fillStyle=grad(0,400,[[0,mx([13,25,50],[38,66,122])],[.5,mx([27,46,84],[92,122,182])],[1,mx([48,70,116],[206,176,204])]]);cx.fillRect(-S.side,-S.up,2000+2*S.side,700+S.up);cx.globalAlpha=S.night*tw;cx.fillStyle='#fffaf0';cx.beginPath();cx.arc(1300,74,4,0,7);cx.fill();cx.globalAlpha=S.night*(1-tw*.75);cx.fillStyle='#fff6df';for(const[a,b,r]of STARS){if(S.side>0)for(const q of[a-2000,a+2000]){cx.beginPath();cx.arc(q,b,r,0,7);cx.fill()}cx.beginPath();cx.arc(a,b,r,0,7);cx.fill();if(S.up>40){cx.beginPath();cx.arc((a+410)%2000,-((b+40)/330*S.up),r,0,7);cx.fill()}}cx.globalAlpha=1;
  const o=orb();if(o.day){cx.fillStyle=S.sun>.02?`rgb(255,${Math.round(mix(241,205,S.sun))},${Math.round(mix(216,130,S.sun))})`:'#fbf1d8';cx.beginPath();cx.arc(o.x,o.y,mix(30,42,S.sun),0,7);cx.fill()}
  else{const R=34;cx.save();cx.translate(o.x,o.y);cx.rotate(-.35);cx.fillStyle='rgba(251,241,216,.16)';cx.beginPath();cx.arc(0,0,R,0,7);cx.fill();const wax=MOON<.5,q=Math.cos(MOON*2*Math.PI);cx.fillStyle='#fbf1d8';cx.beginPath();cx.arc(0,0,R,-Math.PI/2,Math.PI/2,!wax);cx.ellipse(0,0,R*Math.abs(q),R,0,Math.PI/2,-Math.PI/2,wax?q>0:q<0);cx.fill();cx.restore()}
  // the house and garden go on their own layer, so evening light tints them and not the sky
- const place=[f*k,0,0,f*k,DOOR[0]*f*(1-k),DOOR[1]*f*(1-k)+U];cx=layCx;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);cx.setTransform(...place);
+ const place=[f*k,0,0,f*k,DOOR[0]*f*(1-k)+X,DOOR[1]*f*(1-k)+U];cx=layCx;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,T,H);cx.setTransform(...place);
  cx.save();
- fade('back',1);if(S.night>0){cx.save();cx.globalCompositeOperation='source-atop';cx.globalAlpha=S.night*.72;cx.fillStyle='#39466f';cx.fillRect(0,0,2000,900);cx.restore()}
+ fade('back',1);if(S.night>0){cx.save();cx.globalCompositeOperation='source-atop';cx.globalAlpha=S.night*.72;cx.fillStyle='#39466f';cx.fillRect(-S.side,0,2000+2*S.side,900);cx.restore()}
  for(const[x,yb,full,cw,kind,g0]of PALMS){const g=mix(g0,1,ss(.02,.96,S.g??v)),s=cw/400,base=640,len=base-yb;sprite(IM[kind],x,base,base-mix(70,len,g),s*mix(.5,1,g),230)}
  const kn=ss(.35,.75,v);if(kn<1)fade('house58',1);fade('house',kn);if(S.arch>0&&kn>0)arch(kn*S.arch);
  // the door: grey in 1958, coral now
@@ -44,16 +49,16 @@ function drawStreet(){const W=Math.round(Math.min(stage.clientWidth*Math.min(dev
  if(open||gr>0){cx.fillStyle=m([126,46,44],[222,74,68]);cx.fillRect(522,open?720:734,w,open?224:210);cx.fillStyle=m([94,33,33],[160,42,46]);cx.fillRect(522,720,w,14);cx.fillStyle='#2b2f2c';cx.beginPath();cx.ellipse(522+w*.89,825,4*w/92,4,0,0,7);cx.fill()}
  fade('car58',1-ss(.3,.44,S.c??v));if(S.car==='fiat')fade('carnow',ss(.5,.64,S.c??v));fade('shade',ss(.6,1,v));if(kn<1)fade('front58',1);fade('front',kn);
  
- for(const[x,base]of[[1750,1080],[1885,1045],[1998,1045],[82,1020]]){const g=ss(.03,.97,S.g??v),s=mix(.36,1,g);sprite(IM.big,x,base,base-mix(62,1290,g),s,370)}
+ for(const[x,base]of[[1750,1080],[1885,1045],[1998,1045],[82,1020],...(S.side>60?[[-190,1050],[2215,1070]]:[]),...(S.side>330?[[-405,1035]]:[])]){const g=ss(.03,.97,S.g??v),s=mix(.36,1,g);sprite(IM.big,x,base,base-mix(62,1290,g),s,370)}
  fade('mail',kn);cx.restore();
  // evening light over everything but the sky
- const tint=(a,c)=>{if(a<=0)return;toneCx.globalCompositeOperation='copy';toneCx.drawImage(layer,0,0);toneCx.globalCompositeOperation='source-in';toneCx.fillStyle=c;toneCx.fillRect(0,0,W,H);cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=a;cx.globalCompositeOperation='multiply';cx.drawImage(tone,0,0);cx.restore()};
- if(S.night>0||S.sun>0){if(plain.width!==W||plain.height!==H){plain.width=W;plain.height=H}const q=plain.getContext('2d');q.globalCompositeOperation='copy';q.drawImage(layer,0,0)}
+ const tint=(a,c)=>{if(a<=0)return;toneCx.globalCompositeOperation='copy';toneCx.drawImage(layer,0,0);toneCx.globalCompositeOperation='source-in';toneCx.fillStyle=c;toneCx.fillRect(0,0,T,H);cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=a;cx.globalCompositeOperation='multiply';cx.drawImage(tone,0,0);cx.restore()};
+ if(S.night>0||S.sun>0){if(plain.width!==T||plain.height!==H){plain.width=T;plain.height=H}const q=plain.getContext('2d');q.globalCompositeOperation='copy';q.drawImage(layer,0,0)}
  tint(S.sun*.8,'#f6c39f');tint(S.night,'#6d7fb4');tint(S.night*.6,'#93a0c4');tint(S.night*.62*ss(.5,1,v),'#7d86ad');tint(S.night*.4*(1-ss(.5,1,v)),'#7d86ad');
  cx=mainCx;cx.setTransform(1,0,0,1,0,0);cx.drawImage(layer,0,0);cx.setTransform(...place);
- const e=Math.max(S.sun*.4,Math.min(1,S.night*1.7));if(e>0)garden(e,v,W,H,place);
+ const e=Math.max(S.sun*.4,Math.min(1,S.night*1.7));if(e>0)garden(e,v,T,H,place);
  if(S.lights>0)bulbs(v);
- if(z>.55){cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=ss(.55,1,z);cx.fillStyle='#f4eddb';cx.fillRect(0,0,W,H);cx.globalAlpha=1}
+ if(z>.55){cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=ss(.55,1,z);cx.fillStyle='#f4eddb';cx.fillRect(0,0,T,H);cx.globalAlpha=1}
 }
 const plain=document.createElement('canvas'),lamp=document.createElement('canvas'),lx=lamp.getContext('2d');
 function garden(e,v,W,H,place){if(lamp.width!==W||lamp.height!==H){lamp.width=W;lamp.height=H}
@@ -65,7 +70,7 @@ function garden(e,v,W,H,place){if(lamp.width!==W||lamp.height!==H){lamp.width=W;
  pool(1050,630,640,46,.35*now);
  // grazing light: pier, wall by the cactus, trunks
  pool(440,985,120,470,1*now,PIER);pool(232,1010,150,270,1*now,WALL);pool(232,1012,150,34,.8*now);
- for(const[x,b,k]of[[82,1020,.95],[1750,1080,.3],[1885,1045,.95],[1998,1045,.9]])pool(x+(x<900?18:-16),b,72,760,k*now,[[x-58,0],[x+58,0],[x+58,b+6],[x-58,b+6]]),pool(x,b,110,26,k*.6*now);
+ for(const[x,b,k]of[[82,1020,.95],[1750,1080,.3],[1885,1045,.95],[1998,1045,.9],...(S.side>60?[[-190,1050,.9],[2215,1070,.9]]:[]),...(S.side>330?[[-405,1035,.8]]:[])])pool(x+(x<900?18:-16),b,72,760,k*now,[[x-58,0],[x+58,0],[x+58,b+6],[x-58,b+6]]),pool(x,b,110,26,k*.6*now);
  pool(335,1088,125,95,.95*now);
  // path lights beside the drive and by the mailbox
  for(const[x,y]of PATHL)pool(x,y+4,58,24,.8*now);
@@ -84,7 +89,7 @@ const TILES=[],RAYS=[];for(let j=-4;j<=4;j++){const la=j*Math.PI/10,n=Math.round
 const glitter=()=>Math.max(S.sun,S.night*(S.hour>12?1:.25),0);
 let shimOn=false;
 function drawShim(){const show=(1-(S.arch||0))*ss(.8,1,S.v)*(1-ss(.05,.35,S.zoom));if(show<=0){if(shimOn){sx.setTransform(1,0,0,1,0,0);sx.clearRect(0,0,shim.width,shim.height);shimOn=false}return}
- shimOn=true;if(shim.width!==sc.width){shim.width=sc.width;shim.height=Math.round(sc.width*941/1672)}const f=sc.width/2000,g=glitter(),spin=reduce?.6:clock*.55,[bx,by,r]=BALL,k=1+10*Math.pow(ss(.1,1,S.zoom),2);
+ shimOn=true;const SW=Math.round(sc.width/(1+S.side/1000));if(shim.width!==SW){shim.width=SW;shim.height=Math.round(SW*941/1672)}const f=SW/2000,g=glitter(),spin=reduce?.6:clock*.55,[bx,by,r]=BALL,k=1+10*Math.pow(ss(.1,1,S.zoom),2);
  sx.setTransform(1,0,0,1,0,0);sx.globalAlpha=1;sx.clearRect(0,0,shim.width,shim.height);sx.setTransform(f*k,0,0,f*k,DOOR[0]*f*(1-k),DOOR[1]*f*(1-k));
  const warm=S.night<.5,C=warm?['#fff3c9','#ffe09a','#fffaf0','#ffd3a8']:['#fff6dd','#ffc4dc','#bdeef2','#ffe6a0'];
  // a little of it gets out: a faint patch and a few slow flecks on the ground by the window
@@ -127,7 +132,7 @@ function ravens(dt){const ok=S.scene==='street'&&(S.v===0||S.v===1)&&S.who!=='ow
  const t=RV.t;RPATH.forEach((p,i)=>{const e=RV.el[i],a=t-p.at,esc=e.esc&&t>=e.esc.at?e.esc:null,sit=!esc&&p.land&&a>=p.dur&&a<p.dur+p.stay,b=a-p.dur-(p.stay||0),out=!e.esc&&p.out&&b>=0&&b<2.8,inn=esc?t<esc.at+esc.d:!(RV.away&&a<=dt)&&a>=0&&a<p.dur,on=(sit||out||inn)&&!(reduce&&!sit);e.g.style.display=on?'':'none';if(!on)return;e.sit.style.display=sit?'':'none';e.fly.style.display=sit?'none':'';
   if(sit){const u=a-p.dur,hop=u<.35?Math.sin(u/.35*Math.PI)*7:u>4&&u<4.3?Math.sin((u-4)/.3*Math.PI)*8:0,f=u<1?-1:p.face,call=i===0?(u>2.1&&u<2.4||u>2.7&&u<3):(u>5.4&&u<5.8),look=Math.sin(u*1.3+i*2)>.35?-10:Math.sin(u*.9+i)>.6?9:0;
    e.g.setAttribute('transform',`translate(${p.land[0]} ${p.land[1]-hop}) scale(${f*p.s} ${p.s})`);e.hd.setAttribute('transform',`rotate(${call?-16:look} 16 -38)`);e.jaw.setAttribute('transform',call?'rotate(20 30 -44)':'');return}
-  const path=esc?esc.path:out?p.out:p.inn,raw=esc?(t-esc.at)/esc.d:out?b/2.8:a/p.dur,k=esc?raw:out?raw*raw*(1.6-.6*raw):p.land?1-Math.pow(1-raw,1.7):raw,[x,y]=bez(path,k),[x2,y2]=bez(path,Math.min(1,k+.01)),[x1,y1]=bez(path,Math.max(0,k-.01)),flare=esc?esc.fl*(1-ss(0,.3,raw)):p.land&&!out?ss(.78,1,raw):0;if(dt>0&&!esc){if(e.t===t-dt||Math.abs(t-dt-e.t)<1e-6){e.vx=(x-e.x)/dt;e.vy=(y-e.y)/dt}e.x=x;e.y=y;e.t=t;e.fl=flare}
+  const path=esc?esc.path:out?p.out:p.inn,raw=esc?(t-esc.at)/esc.d:out?b/2.8:a/p.dur,k=esc?raw:out?raw*raw*(1.6-.6*raw):p.land?1-Math.pow(1-raw,1.7):raw,far=q=>{const[x,y]=bez(path,q);return[x+(path===p.inn?S.side*(1-q)**3:0)-(path===p.inn&&p.land?0:S.side*q**3),y]},[x,y]=far(k),[x2,y2]=far(Math.min(1,k+.01)),[x1,y1]=far(Math.max(0,k-.01)),flare=esc?esc.fl*(1-ss(0,.3,raw)):p.land&&!out?ss(.78,1,raw):0;if(dt>0&&!esc){if(e.t===t-dt||Math.abs(t-dt-e.t)<1e-6){e.vx=(x-e.x)/dt;e.vy=(y-e.y)/dt}e.x=x;e.y=y;e.t=t;e.fl=flare}
   let tilt=Math.atan2(y2-y1,Math.abs(x2-x1)||1)*57.3;tilt=clamp(tilt,-38,30)*(1-flare)-26*flare;
   const glide=!out&&!esc&&flare===0&&Math.sin(t*1.9+i*2)>.45,fl=glide?.42:Math.cos((t+i*.23)*2*Math.PI*(out||esc||flare>0?4.2:3)),wy=glide?.42:mix(-.62,1,(fl+1)/2);
   e.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${-p.s} ${p.s}) rotate(${tilt.toFixed(1)})`);e.w1.setAttribute('transform',`translate(0 -4) scale(1.2 ${(wy*1.4).toFixed(3)})`);e.w2.setAttribute('transform',`translate(0 -4) scale(1.2 ${(wy*1.25+.08).toFixed(3)})`)})}
