@@ -16,7 +16,8 @@ function size(want){const W=frame.clientWidth,H=frame.clientHeight,h=Math.max(W/
 function label(p){const k=p,done=k>=1,y=1958+Math.round(k*(new Date().getFullYear()-1958));yr.textContent=y;yr.classList.toggle('gone',done&&!drag);if(!drag)when.value=1958+k*(END-1958);when.setAttribute('aria-valuetext',done?'Today':y);if(held&&done&&!drag)hold_(false);top_.style.setProperty('--k',k.toFixed(3));top_.classList.toggle('dark',st.S.night>.4);
  const now=k>=1?'after':k<=0?'1958':'';era.forEach(b=>b.setAttribute('aria-pressed',b.dataset.era===now))}
 /* a roadrunner crosses now and then */
-function passer(dt){if(reduce)return;const still=t>=HOLD+RUN||(held&&!drag),first=t<HOLD&&run;if(!still&&!first){on('#runner',false);since=0;return}since+=dt;const cy=since%30;on('#runner',cy>.5&&cy<(first?2.7:5.4))}
+function passer(dt){if(reduce)return;const still=t>=HOLD+RUN||(held&&!drag),first=t<HOLD&&run;if(!still&&!first){on('#runner',false);since=0;return}since+=dt;/* the first time it runs straight across before the years start to move; later it stops for a look around */
+ const cy=since%30;if(cy<=.5)$('#runner').classList.toggle('dash',first);on('#runner',cy>.5&&cy<(first?3.3:5.4))}
 function step(dt){
   if(run&&t<HOLD+RUN)t=Math.min(HOLD+RUN,t+dt);
   const p=clamp((t-HOLD)/RUN),v=clamp((p-.34)/.4),S=st.S;st.hour(10+24*(p<.5?2*p*p*.5+p*.5:1-(2*(1-p)*(1-p)*.5+(1-p)*.5)));S.v=v;S.g=clamp((p-.05)/.8);
