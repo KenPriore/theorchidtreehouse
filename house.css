@@ -1,0 +1,28 @@
+
+:root{color-scheme:light;--ground:#ffffff;--pad:#e3e6e7;--line:#aeb5b9;--ink:#26282c;--ink-soft:#555a60;--door:#d26263;--door-text:#a83c43;--pool:#0b7d8e;--pool-deep:#075563;--pool-pale:#b7dfe4;--lilac:#b8b6e6;--lilac-pale:#dfdef5;--ridge:#204682;--on-ridge:#ffffff;--ridge-field:#204682;--lamp:#f9e18d;--fir:#c79a68;--on-light:#26282c;--on-deep:#ffffff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ground:#16213b;--pad:#24335a;--line:#5a6c9a;--ink:#f3f4fb;--ink-soft:#c3c4e6;--door-text:#f09c9c;--pool-deep:#075563;--pool-pale:#6fb9c4;--lilac-pale:#8d8fcb;--ridge:#7f9ddb;--on-ridge:#16213b;--ridge-field:#204682}}
+:root[data-theme=dark]{color-scheme:dark;--ground:#16213b;--pad:#24335a;--line:#5a6c9a;--ink:#f3f4fb;--ink-soft:#c3c4e6;--door-text:#f09c9c;--pool-pale:#6fb9c4;--lilac-pale:#8d8fcb;--ridge:#7f9ddb;--on-ridge:#16213b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.wide,h1,h2,h3{font-family:Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;font-stretch:125%;font-weight:700;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,84px)}h2{font-size:clamp(34px,4.3vw,66px)}h3{font-size:22px;line-height:1.15}
+p{margin:0;max-width:36em}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--lamp)}
+/* header: the beam */
+.beam{display:flex;flex-wrap:wrap;align-items:center;gap:0 32px;padding:10px max(20px,4vw) 8px;border-bottom:8px solid var(--fir);background:var(--ground)}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px;font-size:19px}.mark svg{width:58px;height:auto;flex:none}
+.beam nav{display:flex;gap:24px;overflow-x:auto;margin-left:auto;scrollbar-width:none}.beam nav a{flex:none;line-height:44px;font-size:15px;font-weight:500;text-decoration:none}.beam nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+/* roofline: the top edge of a color field */
+.roof{display:block;width:100%;height:clamp(44px,7vw,104px);margin-bottom:-1px}
+/* door: the one main link on a page */
+.door{display:flex;flex-direction:column;justify-content:space-between;width:132px;min-height:232px;padding:14px;background:var(--door);color:#1d1012;text-decoration:none;font-weight:600;line-height:1.2;transition:transform .35s cubic-bezier(.2,.7,.2,1);transform-origin:0 50%}
+.door::after{content:"";width:11px;height:11px;border-radius:50%;background:#f5f6f4;align-self:flex-end;order:-1;margin-top:96px}.door:hover{transform:perspective(700px) rotateY(-16deg)}
+/* pads: numbers on round concrete */
+.pads{display:flex;flex-direction:column;gap:14px;list-style:none;padding:0;margin:0}
+.pads a{display:flex;align-items:center;gap:18px;text-decoration:none}
+.pads b{flex:none;display:grid;place-items:center;border-radius:50%;width:var(--d);height:var(--d);font-size:calc(var(--d)*.3)}
+.pads span{line-height:1.35}.pads strong{display:block;font-size:20px;line-height:1.2}.pads a:hover strong{text-decoration:underline;text-decoration-thickness:2px}
+/* address plate */
+.plate{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;min-height:76px;padding:10px 20px;background:var(--ground);color:var(--ink);border-top:4px solid var(--ink);font-size:15px;line-height:1.35}
+.plate .no{font-size:44px;line-height:1;color:var(--door-text);letter-spacing:-.03em}.plate a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,197 @@
+/* Orchid Tree navigation kit. Everything is scoped to .ot-root, .ot-label or .ot-source.
+   Classes on the root: ot-fold, ot-open, ot-side-by (phone on its side), ot-tablet, ot-desk. */
+.ot-root,.ot-label{--ot-ground:#fff;--ot-pad:#e3e6e7;--ot-rule:#aeb5b9;--ot-ink:#26282c;--ot-soft:#555a60;--ot-lamp:#f9e18d;--ot-fir:#c79a68;--ot-field:#204682;--ot-on:#26282c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.ot-root:not([data-ot-theme=day]),.ot-label){--ot-ground:#16213b;--ot-pad:#24335a;--ot-rule:#5a6c9a;--ot-ink:#f3f4fb;--ot-soft:#c3c4e6;color-scheme:dark}}
+:root[data-theme=dark] :is(.ot-root:not([data-ot-theme=day]),.ot-label),.ot-root[data-ot-theme=dusk]{--ot-ground:#16213b;--ot-pad:#24335a;--ot-rule:#5a6c9a;--ot-ink:#f3f4fb;--ot-soft:#c3c4e6;color-scheme:dark}
+.ot-source{display:none!important}
+.ot-root{--ot-b:env(safe-area-inset-bottom,0px);--ot-l:env(safe-area-inset-left,0px);--ot-r:env(safe-area-inset-right,0px);--ot-t:env(safe-area-inset-top,0px);--ot-h:52px;
+position:fixed;inset:0;z-index:40;pointer-events:none;color:var(--ot-ink);font:500 14px/1.3 Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:0;text-align:left;-webkit-text-size-adjust:100%}
+.ot-root *,.ot-root *::before,.ot-root *::after{box-sizing:border-box}
+.ot-root [hidden]{display:none!important}
+.ot-root.ot-root :where(button.ot-cell,button.ot-where,button.ot-view,button.ot-tab,button.ot-tool,button.ot-x,button.ot-zb){appearance:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none;min-width:0;min-height:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ot-root .ot-i{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:butt;stroke-linejoin:miter}
+.ot-i .f{fill:currentColor;stroke:none}.ot-i .t{stroke-width:2.75}.ot-i .d{stroke-dasharray:3 2}
+.ot-hide{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+/* focus: charcoal line with lamp light inside it */
+.ot-root :focus-visible{outline:3px solid var(--ot-ink);outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--ot-lamp)}
+.ot-root .ot-sheet:focus{outline:0;box-shadow:none}
+
+/* the beam */
+.ot-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:stretch;pointer-events:auto;background:var(--ot-ground);border-top:4px solid var(--ot-fir);padding:0 var(--ot-r) var(--ot-b) var(--ot-l);height:calc(var(--ot-h) + 4px + var(--ot-b))}
+.ot-left{display:flex;flex:1 1 0;min-width:0}.ot-right{display:flex;flex:none}
+.ot-tabs{display:none}
+.ot-root .ot-cell{width:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ot-word{font-size:11px;line-height:1;font-weight:600;white-space:nowrap}
+.ot-root .ot-where{flex:1;display:flex;align-items:center;gap:9px;padding:0 6px 0 8px;text-align:left}
+.ot-disc{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px;margin-top:-16px;border-radius:50%;overflow:hidden;border:3px solid var(--ot-ground);background:var(--ot-ground)}
+.ot-disc canvas,.ot-face canvas{display:block;width:100%;height:100%;border-radius:50%}
+.ot-nomap .ot-disc{width:28px;height:28px;margin:0;border:0;border-radius:0}
+.ot-name{min-width:0;overflow:hidden}.ot-name b{font-size:13px;line-height:1.15;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ot-name small{display:block;font-size:11px;line-height:1.25;font-weight:500;color:var(--ot-soft)}
+.ot-root .ot-cell[aria-expanded=true],.ot-root .ot-where[aria-expanded=true]{background:var(--ot-lamp);color:var(--ot-on)}
+.ot-where[aria-expanded=true] small{color:inherit}
+@media(hover:hover){.ot-root .ot-cell:hover:not([aria-expanded=true]),.ot-root .ot-where:hover:not([aria-expanded=true]),.ot-root .ot-tab:hover:not([aria-pressed=true]){background:var(--ot-pad)}.ot-root .ot-view:hover span,.ot-root .ot-tool:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}}
+.ot-has .ot-disc{width:48px;height:48px;margin-top:0;border-width:2px}
+.ot-few .ot-cell{width:54px}
+
+/* the page name, and a passing note */
+.ot-head{position:absolute;z-index:1;left:calc(8px + var(--ot-l));top:calc(8px + var(--ot-t));max-width:min(420px,calc(100% - 16px));display:flex;flex-direction:column;align-items:flex-start}
+.ot-title{background:var(--ot-ground);padding:4px 8px 5px;font-size:12px;line-height:1.2;font-weight:700}
+.ot-note{margin:0;background:var(--ot-ground);padding:4px 8px 5px;font-size:12px;line-height:1.35;font-weight:400;width:max-content;max-width:min(44ch,100%)}
+
+/* on a phone the page name steps aside at the first touch of the picture */
+:is(.ot-fold,.ot-side-by).ot-quiet .ot-title{display:none}
+
+/* sheets */
+.ot-sheet{position:absolute;left:var(--ot-l);right:var(--ot-r);bottom:calc(var(--ot-h) + 4px + var(--ot-b));max-height:min(64vh,calc(100vh - var(--ot-h) - 60px));overflow:auto;overscroll-behavior:contain;pointer-events:auto;background:var(--ot-ground);animation:ot-up .18s cubic-bezier(.2,.7,.2,1)}
+@keyframes ot-up{from{transform:translateY(14px)}}
+.ot-top{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding-left:14px}.ot-top strong{font-size:15px;font-weight:700;font-stretch:125%;letter-spacing:-.02em}
+.ot-root .ot-x{flex:none;width:44px;height:44px;display:grid;place-items:center}
+.ot-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+/* every panel starts with the roof of the house, on a flat color: ridge for the map, pool for settings, lilac for finishes */
+.ot-roofed{--ot-f:#0b7d8e;--ot-ft:#fff;background:none;overflow:visible;max-height:none;display:flex;flex-direction:column}.ot-lilac{--ot-f:#b8b6e6;--ot-ft:#26282c}.ot-field{--ot-f:var(--ot-field);--ot-ft:#fff}
+.ot-roofline{display:block;width:100%;height:26px;margin-bottom:-1px;fill:var(--ot-f);flex:none}
+.ot-roofed .ot-top{background:var(--ot-f);color:var(--ot-ft);min-height:44px;margin-top:-4px;flex:none}.ot-roofed .ot-top strong{font-size:19px}
+.ot-roofed .ot-body{padding:12px 12px 14px;background:var(--ot-ground);overflow:auto;overscroll-behavior:contain;max-height:min(64vh,calc(100vh - var(--ot-h) - 130px))}
+.ot-field .ot-body{padding:0;gap:0}.ot-field .ot-top strong{font-size:15px}
+.ot-roofed:not(.ot-lilac) .ot-x:focus-visible{outline-color:#fff}
+
+/* the sky: drag the sun along its path to change the hour */
+.ot-sky{--s:.5;--u:1;--a:60px;position:relative;height:172px;overflow:hidden;background:#cbe6ea;color:#26282c;transition:background .25s}
+.ot-sky[data-part=low]{background:#b8b6e6}.ot-sky[data-part=dusk]{background:#204682;color:#fff}
+.ot-sky svg{position:absolute;display:block}.ot-land{left:0;right:0;bottom:0;width:100%;height:74px}
+.ot-path{left:26px;width:calc(100% - 52px);bottom:44px;height:var(--a);overflow:visible}.ot-path path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-dasharray:2 5;vector-effect:non-scaling-stroke}
+.ot-sun{position:absolute;width:34px;height:34px;margin:0 0 -17px -17px;left:calc(26px + var(--s)*(100% - 52px));bottom:calc(44px + var(--u)*var(--a));border-radius:50%;background:#f9e18d;border:3px solid #26282c}
+.ot-sky[data-part=dusk] :is(.ot-sun,.ot-path,.s){display:none}
+.ot-land path{stroke:none;transition:fill .25s}.ot-land .r{fill:#7f9ddb}.ot-land .g{fill:#aeb5b9}.ot-land .s{fill:#555a60}.ot-land .b{fill:#e3e6e7}.ot-land .h{fill:#fff}.ot-land .p{fill:#83898f}.ot-land .l{fill:#204682}
+.ot-land .e{fill:none;stroke:#26282c;stroke-width:3.5}.ot-land .k{fill:none;stroke:#26282c;stroke-width:2}
+[data-part=low] .r{fill:#204682}[data-part=dusk] .r{fill:#16213b}[data-part=dusk] .g{fill:#26282c}[data-part=dusk] .b{fill:#5a6c9a}[data-part=dusk] .h{fill:#c3c4e6}[data-part=dusk] .p{fill:#555a60}[data-part=dusk] .l{fill:#f9e18d}
+.ot-hour{position:absolute;left:14px;top:9px;pointer-events:none}.ot-hour b{display:block;font-size:25px;line-height:1.1;font-weight:700;font-stretch:125%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.ot-hour span{font-size:12px;font-weight:600}
+.ot-root .ot-sky input[type=range]{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none}
+.ot-sky input::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:172px}.ot-sky input::-moz-range-thumb{width:52px;height:172px;border:0}
+.ot-sky:has(input:focus-visible) .ot-sun{outline:3px solid #26282c;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.ot-skied .ot-top{position:absolute;z-index:2;right:0;top:0;padding:0;color:#26282c}.ot-skied .ot-top strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ot-skied:has([data-part=dusk]) .ot-top{color:#fff}.ot-skied .ot-body{padding:12px 12px 14px}
+.ot-mapbox{position:relative;flex:none;height:min(232px,34vh);background:var(--ot-field)}.ot-mapbox canvas{display:block;width:100%;height:100%;touch-action:none}
+.ot-mapbox canvas:focus-visible{outline-color:#fff}
+/* tiles: a picture over a word. Lamp yellow is on or chosen, like a lit window */
+.ot-views,.ot-tiles{display:flex;flex-wrap:wrap;gap:4px}.ot-root :is(.ot-view,.ot-tiles .ot-tool){flex:1 1 30%}.ot-views{padding:12px}
+.ot-root .ot-view,.ot-root .ot-tool{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;padding:8px 5px;border:2px solid transparent;background:var(--ot-pad);text-align:center;line-height:1.15;font-size:12.5px;font-weight:600}
+.ot-root .ot-view[aria-pressed=true],.ot-root .ot-choice .ot-tool[aria-pressed=true],.ot-root .ot-tab[aria-pressed=true]{background:var(--ot-lamp);color:var(--ot-on);border-color:var(--ot-on);font-weight:700}
+.ot-said{margin:0;padding:0 14px 12px;font-size:13px;line-height:1.4;font-weight:400;color:var(--ot-soft)}.ot-said:empty{display:none}
+.ot-tools{display:flex;flex-direction:column;gap:12px}
+.ot-root .ot-tiles .ot-tool{justify-content:flex-start;min-height:92px;padding:10px 5px 8px}
+.ot-pic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ot-ground)}
+.ot-tool[aria-pressed=true] .ot-pic{background:var(--ot-lamp);color:var(--ot-on);outline:2px solid var(--ot-on)}
+.ot-box{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:18px;height:18px;background:var(--ot-ink);color:var(--ot-ground);visibility:hidden}.ot-box .ot-i{stroke-width:4}.ot-tool[aria-pressed=true] .ot-box{visibility:visible}
+.ot-choice{display:flex;gap:4px}.ot-root .ot-choice .ot-tool{flex:1 1 0}
+.ot-art .w{fill:var(--ot-lamp);stroke:none}.ot-choice [aria-pressed=true] .ot-art .w{fill:#fff}
+
+/* controls the page already had, once inside a sheet */
+.ot-adopt{min-width:0}
+.ot-root .ot-skin.ot-skin :is(button,select){font:600 13px/1.1 Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;min-height:44px;padding:0 10px;border:2px solid transparent;border-radius:0;background:var(--ot-pad);color:var(--ot-ink);box-shadow:none}
+.ot-root .ot-skin.ot-skin button[aria-pressed=true]{background:var(--ot-lamp);color:var(--ot-on);border-color:var(--ot-on)}
+.ot-root .ot-skin.ot-skin output{font:700 14px/1 Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.ot-root .ot-skin.ot-skin input[type=range]{appearance:none;-webkit-appearance:none;height:44px;margin:0;background:linear-gradient(var(--ot-rule),var(--ot-rule)) center/100% 4px no-repeat;border:0;cursor:pointer}
+.ot-skin input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--ot-ink);background:var(--ot-lamp)}
+.ot-skin input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:3px solid var(--ot-ink);background:var(--ot-lamp)}
+
+.ot-root .ot-skin.ot-skin label:has(input[type=range]){display:flex;align-items:center;gap:10px;height:auto;padding:0;background:none}.ot-root .ot-skin.ot-skin input[type=range]{flex:1;min-width:60px}
+
+/* plate: one lot, one house or one finish */
+.ot-plate{position:absolute;left:var(--ot-l);right:var(--ot-r);bottom:calc(var(--ot-h) + 4px + 12px + var(--ot-b));display:flex;align-items:flex-start;background:var(--ot-ground);border-top:4px solid var(--ot-ink);pointer-events:auto;max-height:40vh;overflow:auto}
+.ot-pbody{flex:1;min-width:0;padding:9px 4px 9px 14px;font-weight:400}
+.ot-padded .ot-plate{bottom:auto;top:calc(40px + var(--ot-t))}.ot-has .ot-plate{visibility:hidden}
+
+/* pads: a small circle at rest, the full ring only under a thumb. 28px in from the edge, clear of Android's back swipe */
+.ot-pad{position:absolute;width:64px;height:64px;bottom:calc(var(--ot-h) + 4px + 24px + var(--ot-b));pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;border-radius:50%}
+.ot-move{left:calc(28px + var(--ot-l))}.ot-look{right:calc(28px + var(--ot-r))}
+.ot-knob{position:absolute;inset:0;border-radius:50%;background:var(--ot-ground);border:2px solid var(--ot-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none}
+.ot-ring{position:absolute;inset:-27px;border-radius:50%;border:3px solid #fff;outline:2px solid #26282c;background:#26282c40;visibility:hidden;pointer-events:none}
+.ot-on .ot-ring{visibility:visible}.ot-on .ot-knob{background:var(--ot-lamp);border-color:var(--ot-on);color:var(--ot-on)}.ot-on{cursor:grabbing;z-index:2}
+.ot-pad:focus-visible{outline-offset:2px!important;outline-color:#26282c!important;box-shadow:0 0 0 5px var(--ot-lamp)!important}
+.ot-has .ot-pad{visibility:hidden}
+
+/* the line between two pictures */
+.ot-divider{position:absolute;inset:0;--ot-p:.5}
+.ot-line{position:absolute;top:0;bottom:0;left:calc(var(--ot-p)*100%);width:4px;margin-left:-2px;background:#fff;border:solid #26282c;border-width:0 1px}
+.ot-grip{position:absolute;left:clamp(24px,calc(var(--ot-p)*100%),calc(100% - 24px));bottom:calc(var(--ot-h) + 40px + var(--ot-b));width:46px;height:46px;margin-left:-23px;border-radius:50%;display:grid;place-items:center;background:var(--ot-ground);border:2px solid var(--ot-ink);pointer-events:auto;cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.ot-side{position:absolute;top:calc(84px + var(--ot-t));padding:3px 6px 4px;font-size:11px;line-height:1.1;font-weight:600;background:var(--ot-ground)}
+.ot-sl{right:calc(100% - var(--ot-p)*100% + 6px)}.ot-sr{left:calc(var(--ot-p)*100% + 6px)}.ot-lo .ot-sl,.ot-hi .ot-sr{display:none}
+.ot-grip:focus-visible{outline-offset:2px!important;box-shadow:0 0 0 5px var(--ot-lamp)!important}
+
+/* nothing may take focus behind an open phone sheet */
+:is(.ot-fold,.ot-side-by).ot-has .ot-grip{visibility:hidden}
+
+/* map standing on the picture: computer only */
+.ot-map{position:absolute;left:16px;bottom:16px;width:176px;height:176px;pointer-events:auto}
+.ot-face{width:100%;height:100%;border-radius:50%;border:4px solid var(--ot-ground);background:var(--ot-field);overflow:hidden}.ot-face canvas{touch-action:none}
+.ot-face:focus-within:has(canvas:focus-visible){outline:3px solid #26282c;box-shadow:0 0 0 6px var(--ot-lamp)}
+.ot-zoom{display:flex}.ot-root .ot-zb{width:44px;height:44px;display:grid;place-items:center;background:var(--ot-ground)}
+.ot-map .ot-zoom{position:absolute;left:calc(100% + 6px);bottom:0;flex-direction:column}.ot-mapbox .ot-zoom{position:absolute;right:0;bottom:0}
+
+/* open foldable: the beam splits, one half under each thumb, nothing on the fold */
+.ot-open .ot-bar{background:none;border:0;justify-content:space-between;pointer-events:none;padding:0;height:calc(var(--ot-h) + 4px + var(--ot-b))}
+.ot-open :is(.ot-left,.ot-right){flex:none;pointer-events:auto;background:var(--ot-ground);border-top:4px solid var(--ot-fir);padding-bottom:var(--ot-b)}
+.ot-open .ot-left{width:226px;padding-left:var(--ot-l)}.ot-open .ot-right{padding-right:var(--ot-r)}
+.ot-open .ot-sheet,.ot-tablet .ot-sheet{right:0;left:auto;width:min(396px,calc(50% - 20px))}
+.ot-open .ot-field,.ot-tablet .ot-field{left:0;right:auto}
+:is(.ot-open,.ot-tablet) .ot-mapbox{height:270px}
+:is(.ot-open,.ot-tablet) .ot-plate{right:auto;width:min(396px,calc(50% - 20px));bottom:calc(var(--ot-h) + 32px + var(--ot-b))}
+.ot-open.ot-padded .ot-plate,.ot-tablet.ot-padded .ot-plate{bottom:auto}
+.ot-open .ot-pad,.ot-tablet .ot-pad{width:72px;height:72px}
+.ot-open.ot-has .ot-pad,.ot-tablet.ot-has .ot-pad{visibility:visible}
+:is(.ot-open,.ot-tablet).ot-has:has(.ot-field:not([hidden])) .ot-move,:is(.ot-open,.ot-tablet).ot-has:not(:has(.ot-field:not([hidden]))) .ot-look{visibility:hidden}
+
+/* phone on its side: the beam stands up as a post on the right */
+.ot-side-by .ot-bar{left:auto;right:0;top:0;bottom:auto;width:calc(68px + var(--ot-r));height:auto;flex-direction:column;border-top:0;border-left:4px solid var(--ot-fir);padding:var(--ot-t) var(--ot-r) 0 0}
+.ot-side-by :is(.ot-left,.ot-right){flex:none;flex-direction:column}
+.ot-side-by .ot-where{flex-direction:column;gap:3px;padding:6px 0 5px;justify-content:center}.ot-side-by .ot-disc{width:50px;height:50px;margin:0;border-width:0}
+.ot-side-by.ot-nomap .ot-disc{width:26px;height:26px}
+.ot-side-by .ot-name b{display:none}.ot-side-by .ot-name small{font-weight:600;color:inherit;line-height:1}
+.ot-side-by .ot-cell{width:64px;height:46px}
+.ot-side-by .ot-sheet{left:auto;right:calc(68px + var(--ot-r));top:0;bottom:auto;width:340px;max-height:100vh}
+.ot-side-by .ot-roofed:not(.ot-field) .ot-roofline{display:none}.ot-side-by .ot-roofed:not(.ot-field) .ot-top{margin-top:0}.ot-side-by .ot-roofed:not(.ot-field) .ot-body{max-height:calc(100vh - 44px)}.ot-side-by .ot-sky{height:150px}
+.ot-side-by .ot-field{width:500px;height:100vh}.ot-side-by .ot-field .ot-body{display:grid;grid-template-columns:1fr 1fr;max-height:none;flex:1;min-height:0}.ot-side-by .ot-mapbox{height:calc(100vh - 66px);position:sticky;top:0;align-self:start}.ot-side-by .ot-view{flex-basis:45%}.ot-side-by .ot-views{align-content:start;padding:6px 8px}.ot-side-by .ot-said{display:none}
+.ot-side-by .ot-pad{bottom:calc(28px + var(--ot-b))}.ot-side-by .ot-move{left:calc(28px + var(--ot-l))}.ot-side-by .ot-look{right:calc(100px + var(--ot-r))}
+.ot-side-by .ot-grip{bottom:24px}
+.ot-side-by .ot-plate{right:auto;width:320px;bottom:0}.ot-side-by.ot-padded .ot-plate{top:36px;bottom:auto}
+
+/* tablet: a full beam, a larger map, view names in it when they fit */
+.ot-tablet .ot-left{flex:none;width:300px}.ot-tablet .ot-disc{width:120px;height:120px;margin-top:-72px;align-self:flex-start}.ot-tablet .ot-where{align-items:center}
+.ot-tablet.ot-has .ot-disc{width:48px;height:48px;margin-top:0;align-self:center}.ot-tablet.ot-nomap .ot-disc{width:28px;height:28px;margin:0;align-self:center}
+.ot-tablet.ot-scroll .ot-disc{width:64px;height:64px;margin-top:-16px}
+.ot-tablet .ot-cell{width:68px}
+.ot-tablet .ot-tabs,.ot-desk .ot-tabs{display:flex;flex:1 1 0;min-width:0;overflow:hidden;align-items:stretch}
+.ot-root .ot-tab{flex:none;display:flex;align-items:center;gap:7px;padding:0 11px;font-size:13px;font-weight:600;white-space:nowrap;border:solid transparent;border-width:4px 0}
+.ot-root .ot-tab.ot-tab[aria-pressed=true]{border-top-color:transparent}
+.ot-tablet .ot-tabs{justify-content:center}.ot-tablet .ot-tab .ot-i{display:none}
+.ot-tight .ot-tabs{visibility:hidden}.ot-tablet:not(.ot-tight) .ot-left{width:136px}.ot-tablet:not(.ot-tight) .ot-name{display:none}
+.ot-tablet .ot-pad{bottom:calc(var(--ot-h) + 100px + var(--ot-b))}
+.ot-tablet .ot-grip{bottom:calc(var(--ot-h) + 92px + var(--ot-b))}
+
+/* computer: the beam is the header, words beside symbols, the map stays on the picture */
+.ot-desk .ot-bar{top:0;bottom:auto;height:54px;border-top:0;border-bottom:6px solid var(--ot-fir);padding:0 8px 0 0}
+.ot-desk .ot-title{align-self:center;flex:none;background:none;padding:0 18px 0 20px;font-size:15px;font-stretch:112%;letter-spacing:-.02em;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ot-title svg{height:20px;width:auto;margin-right:9px;vertical-align:-3px}
+.ot-desk .ot-left{display:none}.ot-desk.ot-tight .ot-left{display:flex;flex:none}.ot-desk .ot-disc{display:none}.ot-desk .ot-where{padding:0 14px;min-width:200px}
+.ot-desk .ot-where::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:auto}
+.ot-desk .ot-cell{width:auto;flex-direction:row;gap:7px;padding:0 11px}.ot-desk .ot-word{font-size:13px}
+.ot-desk .ot-mapcell[aria-pressed=true] .ot-i{background:var(--ot-lamp);color:var(--ot-on);outline:4px solid var(--ot-lamp)}
+.ot-desk .ot-head{top:66px;left:16px}
+.ot-desk .ot-sheet{top:54px;bottom:auto;right:8px;left:auto;width:380px;max-height:calc(100vh - 70px);animation-name:ot-down}
+@keyframes ot-down{from{transform:translateY(-10px)}}
+.ot-desk .ot-roofline,.ot-desk .ot-field .ot-top,.ot-desk .ot-field .ot-mapbox{display:none}.ot-desk .ot-field{width:420px;background:var(--ot-ground)}.ot-desk .ot-field .ot-body{max-height:calc(100vh - 90px)}
+.ot-desk .ot-pad{width:56px;height:56px;bottom:20px}.ot-desk .ot-move{left:auto;right:92px}.ot-desk .ot-look{right:20px}.ot-desk .ot-pad .ot-word{font-size:11px}.ot-desk .ot-pad .ot-i{width:18px;height:18px}
+.ot-desk .ot-ring{inset:-24px}.ot-desk.ot-has .ot-pad{visibility:visible}
+.ot-desk .ot-grip{bottom:208px}.ot-desk .ot-side{top:114px}
+.ot-desk .ot-plate{right:auto;left:50%;transform:translateX(-50%);width:min(520px,40vw);bottom:16px;top:auto}
+.ot-desk.ot-nomap .ot-mapcell{display:none}
+
+/* labels inside a picture */
+.ot-label{position:absolute;left:0;top:0;pointer-events:none;background:var(--ot-ground);color:var(--ot-ink);padding:2px 4px;font:500 11px/1.15 Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
+@media(max-width:359px){.ot-root :is(.ot-view,.ot-tiles .ot-tool){flex-basis:45%}}
+@media(prefers-reduced-motion:reduce){.ot-root *{animation:none!important;transition:none!important}}
+@media print{.ot-root{display:none}}
+/* the grip steps over an open plate */
+:is(.ot-fold,.ot-open,.ot-side-by,.ot-tablet):not(.ot-padded) .ot-grip{margin-bottom:var(--ot-ph,0px)}

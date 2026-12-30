@@ -1,0 +1,72 @@
+/* page layout. Colors, type and shared parts come from house.css (design system). */
+html{scroll-behavior:smooth}
+body{padding-top:var(--ot-top,0px)}body:has(.ot-desk) .beam{display:none}
+section,article,.stage{scroll-margin-top:var(--ot-top,0px)}
+img{display:block;max-width:100%}
+.in{padding-inline:max(20px,4vw)}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+/* opening: the 1958 street, day turning to dusk while the lettering from the advertisement is written */
+.open{position:relative;height:calc(100svh - var(--ot-top,0px) - 74px);min-height:520px;max-height:1000px;overflow:hidden;background:#16213b;color:#fff}
+body:has(.ot-desk) .open{height:calc(100svh - var(--ot-top,0px))}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:37% 100%}
+.open .day{animation:dusk 3.6s .9s ease-in-out both}@keyframes dusk{to{opacity:0}}
+.open h1{position:absolute;left:max(20px,4vw);top:clamp(20px,5vh,56px);width:min(1000px,78vw,74svh);margin:0;line-height:1}
+.open h1 svg{display:block;width:100%;height:auto;fill:#fff}
+.open h1 svg{animation:write 2.6s 2.1s cubic-bezier(.45,.1,.4,1) both}@keyframes write{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% -2% -5% 0)}}
+.open h1 b{display:block;font:700 clamp(20px,2.7vw,40px)/1.1 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.025em;margin:0 0 0 33%;white-space:nowrap;animation:rise .8s 4.3s both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.intro{display:grid;gap:28px;padding-block:clamp(36px,5vw,80px)}
+.intro p+p{margin-top:16px}
+/* the motion map */
+.move{background:#16213b;color:#f3f4fb;color-scheme:dark}
+.move .head{padding-block:clamp(36px,5vw,72px) 24px;display:grid;gap:18px}
+.stage{position:relative;display:flex;flex-direction:column}
+.stage canvas{display:block;width:100%;height:min(52svh,560px);min-height:300px}
+.tell{padding:18px max(20px,4vw) 8px;min-height:212px}
+.tell .yr{display:block;font-size:clamp(40px,5vw,72px);line-height:1}
+.tell strong{display:block;font-size:20px;margin:6px 0 4px}
+.tell p{font-size:16px;line-height:1.5}
+.ctl{display:flex;align-items:stretch;gap:0;margin:8px max(20px,4vw) 0;border-top:2px solid #5a6c9a}
+.ctl button{flex:1 1 0;min-height:56px;padding:8px 6px;border:0;background:none;color:inherit;font:600 14px/1.2 Archivo,Arial,sans-serif;text-align:left;cursor:pointer;position:relative}
+.ctl button::before{content:"";position:absolute;left:0;top:-5px;height:8px;width:calc(var(--f,0)*100%);background:var(--lamp)}
+.ctl .play{flex:0 0 56px;display:grid;place-items:center;background:var(--lamp);color:#26282c;margin-right:12px}.ctl .play::before{display:none}.ctl .play svg{width:22px;height:22px;fill:currentColor}
+.ctl button[aria-current=true]{color:var(--lamp)}
+.small{font-size:13px;line-height:1.45;max-width:none}
+.move .small{padding-block:16px 28px;color:#c3c4e6}
+/* color fields */
+.field{background:var(--f);color:var(--o)}
+.roofs{padding-block:20px clamp(40px,5vw,72px);display:grid;gap:28px}
+.roofs .top{display:grid;gap:14px}.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;list-style:none;margin:0;padding:0}
+.four svg{display:block;width:100%;height:auto}.four b{display:block;font-size:18px;margin-top:10px}.four span{font-size:15px;line-height:1.4;display:block}
+.people{display:grid;gap:0}
+.people .t{padding-block:36px;display:grid;gap:22px;align-content:center}
+.people img{width:100%;height:100%;max-height:640px;object-fit:cover;object-position:50% 20%}
+.quote{font:700 clamp(26px,3.1vw,46px)/1.1 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.people h3{margin-bottom:6px}
+.paper{padding-block:20px clamp(40px,5vw,72px);display:grid;gap:32px}
+.paper a.ad{display:block}.paper .ad img{width:100%;height:auto}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin:26px 0}
+.terms dt{font-size:15px;line-height:1.35}.terms dd{margin:0;font:700 clamp(26px,3.2vw,46px)/1.05 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+.house{display:grid}.house img{width:100%;height:100%;max-height:78svh;object-fit:cover;object-position:50% 62%}
+.house .t{padding-block:36px 44px;display:grid;gap:24px;align-content:center}
+.dates{list-style:none;margin:0;padding:0;display:grid;gap:16px}.dates li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:baseline}.dates b{font-size:28px;line-height:1}
+.next{padding-block:20px 56px;display:grid;gap:24px}
+.end{padding-block:36px calc(40px + var(--ot-bar,0px));display:grid;gap:28px 48px;font-size:15px;line-height:1.5}.end ul{list-style:none;margin:8px 0 0;padding:0}.end li a{display:inline-block;padding-block:8px}.end h3{font-size:18px}
+@media(max-width:599px){.open img{object-position:33% 100%}.open h1{width:88vw;top:28px}.open h1 b{margin-left:14%}}
+@media(min-width:760px){
+.intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
+.move .head{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.roofs .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+.people{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.people .t{padding:48px max(20px,4vw)}
+.paper{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.house{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.house .t{padding:48px max(20px,4vw)}
+.next{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+.end{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.end ul{columns:2;column-gap:40px}
+}
+@media(min-width:1000px){.stage canvas{height:min(calc(100svh - var(--ot-top,0px) - 100px),820px);min-height:520px}.tell{position:absolute;left:0;bottom:16px;width:min(40%,540px);min-height:0;padding-right:0;pointer-events:none}.ctl button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.open .day{opacity:0}}
+/* the existing Orchid Tree logo and lettering, as on the live site */
+.mark.wide,.ot-desk .ot-title{font:700 15px/1.2 Arial,Helvetica,sans-serif;font-stretch:normal;letter-spacing:.13em;color:#263d36}
+.logo path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.logo .lt{stroke-width:1.7}.logo .lf{fill:currentColor;stroke:none}
+.mark svg.logo{width:46px;height:46px;overflow:visible}.ot-desk .ot-title{display:flex;align-items:center;overflow:visible}.ot-title svg.logo{width:34px;height:34px;margin-right:10px;overflow:visible}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.mark.wide,.ot-desk .ot-title){color:#fff}}:root[data-theme=dark] :is(.mark.wide,.ot-desk .ot-title){color:#fff}
