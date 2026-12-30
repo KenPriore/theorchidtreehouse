@@ -2,7 +2,7 @@
 (async()=>{
 const {Street,load,reduce,clamp,ss,mix}=SCENE,$=s=>document.querySelector(s),K=1672/941;
 const top_=$('#top'),stage=$('#stage'),frame=$('#frame'),yr=$('#yr'),enter=$('#enter'),pause=$('#pause'),era=[...document.querySelectorAll('[data-era]')];
-try{await Promise.all([...['back','house','shade','carnow','car58','front','house58','front58','mail','midA','midB','big','tree','left58','leftnow','rightnow'].map(n=>load(n))])}catch(e){top_.classList.add('plain');return}
+try{await Promise.all([...['back','house','shade','carnow','car58','front','house58','front58','mail','midA','midB','big','tree','wing58','left58','leftnow','rightnow'].map(n=>load(n))])}catch(e){top_.classList.add('plain');return}
 const st=Street(stage,$('#street'),$('#shim')),ravens=reduce?()=>{}:st.birds();
 const HOLD=3.4,RUN=8.5;let t=reduce?HOLD+RUN:0,run=true,paused=false,held=false,pan=.5,zoom=0,since=0,lastW=0,drawn='',ajar=0,hold=false;
 const porch=$('.porch'),when=$('#when'),END=new Date().getFullYear();let drag=false;const hold_=x=>{held=x;if(!x)run=true;top_.classList.toggle('held',x);pause.setAttribute('aria-label',x?'Play':'Pause')};

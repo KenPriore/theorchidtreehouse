@@ -70,4 +70,4 @@ const ids=['top','enchanted','neighborhoods','people','roofs','advertisement','s
 /* the strip of neighborhoods is down while this section is on screen, and stays down on the way to the maps */
 const from=ids.includes(location.hash.slice(1))?location.hash.slice(1):'';if(from){now=from;quiet=performance.now()+900;nav.setView(now)}
 const see=()=>{if(performance.now()<quiet)return;let id='top';for(const s of ids)if(document.getElementById(s).getBoundingClientRect().top<innerHeight*.5)id=s;if(id!=now){now=id;nav.setView(id);bar.strip.set(id=='neighborhoods')}};addEventListener('scroll',see,{passive:true});addEventListener('scrollend',()=>{quiet=0;see()});see();bar.strip.arrive(now=='neighborhoods');addEventListener('pageshow',e=>{if(e.persisted)bar.strip.arrive(now=='neighborhoods')});
-}</script><i id="ready" hidden></i><script src="scene.js?v=faf79df3"></script><script src="story.js?v=31782826"></script></body></html>
+}</script><i id="ready" hidden></i><script src="scene.js?v=acdad185"></script><script src="story.js?v=5a2194f3"></script></body></html>
