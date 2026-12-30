@@ -61,12 +61,22 @@ function draw(){
 }
 /* the travelling floor plan: a small double-gable house */
 function plan(x,y){g.save();g.translate(x,y);g.fillStyle=LAMP;g.beginPath();g.arc(0,0,20,0,7);g.fill();g.strokeStyle='#26282c';g.lineWidth=2;g.lineJoin='round';g.beginPath();g.moveTo(-14,0);g.lineTo(-5,-5);g.lineTo(3,-2);g.moveTo(-6,3);g.lineTo(4,-2);g.lineTo(14,3);g.moveTo(-11,0);g.lineTo(-11,8);g.lineTo(11,8);g.lineTo(11,2);g.stroke();g.restore()}
-const btn=$('.ctl .play'),stops=$('.ctl .stops'),PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>',AGAIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V0L5 6l7 6V8a5.500 5.500 0 1 1-5.500 5.500H2.500A9.500 9.500 0 1 0 12 4z"/></svg>';
-const bs=S.map((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.b;b.addEventListener('click',()=>{T=s.t+(still?s.len-.01:0);on=!still;started=true;face()});btn.parentNode.append(b);return b});
+const btn=$('.ctl .play'),PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>',AGAIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V0L5 6l7 6V8a5.500 5.500 0 1 1-5.500 5.500H2.500A9.500 9.500 0 1 0 12 4z"/></svg>';
+/* one pill: play, then a line with five stops. Tap near a stop to play it, or drag the handle through the story. */
+const N=S.length-1,run=document.createElement('div');run.className='run';run.innerHTML='<span class="rail" aria-hidden="true">'+S.map((s,i)=>`<i style="left:${i/N*100}%"></i>`).join('')+'<b></b></span><input type="range" min="0" max="'+N+'" step="1" value="0" aria-label="Move through the story">';btn.parentNode.append(run);
+const rail=run.firstChild,dots=[...rail.querySelectorAll('i')],knob=rail.querySelector('b'),dial=run.lastChild;let hold=null;
+const go=i=>{T=S[i].t+(still?S[i].len-.01:0);on=!still;started=true;face()};
+const near=e=>{const r=rail.getBoundingClientRect();return Math.max(0,Math.min(N,(e.clientX-r.left)/r.width*N))};
+run.addEventListener('pointerdown',e=>{if(e.button)return;hold={x:e.clientX,off:0,moved:false};const r=knob.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right)hold.off=e.clientX-(r.left+r.width/2);run.setPointerCapture(e.pointerId)});
+run.addEventListener('pointermove',e=>{if(!hold||!hold.moved&&Math.abs(e.clientX-hold.x)<6)return;hold.moved=true;const u=near({clientX:e.clientX-hold.off}),i=Math.floor(u);started=true;if(still)return go(Math.round(u));on=false;T=i>=N?END:S[i].t+(u-i)*S[i].len;face()});
+run.addEventListener('pointerup',e=>{const h=hold;hold=null;if(h&&!h.moved)go(Math.round(near(e)))});run.addEventListener('pointercancel',()=>hold=null);
+dial.addEventListener('input',()=>go(+dial.value));
 const face=()=>{btn.innerHTML=on?PAUSE:T>=END?AGAIN:PLAY;btn.setAttribute('aria-label',on?'Pause':T>=END?'Play again':'Play');side();draw()};
 btn.addEventListener('click',()=>{started=true;if(still){T=S[(idx(T)+1)%S.length].t+4;T=S[idx(T)].t+S[idx(T)].len-.01;return face()}if(T>=END)T=0,on=true;else on=!on;face()});
-function side(){const i=idx(Math.min(T,END-.01));bs.forEach((b,j)=>b.style.setProperty('--f',Math.max(0,Math.min(1,(T-S[j].t)/S[j].len)).toFixed(3)));if(i===cur)return;cur=i;const s=S[i];$('.tell .yr').textContent=s.yr;$('.tell strong').textContent=s.name;$('.tell p').textContent=s.text;bs.forEach((b,j)=>b.setAttribute('aria-current',j===i));window.nav?.refresh()}
-const size=()=>{W=cv.clientWidth;Ht=cv.clientHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=Ht*d;draw()};
+function side(){const i=idx(Math.min(T,END-.01));rail.style.setProperty('--k',(still||i===N?i/N:(i+Math.max(0,Math.min(1,(T-S[i].t)/S[i].len)))/N).toFixed(4));if(i===cur)return;cur=i;const s=S[i];$('.tell .yr').textContent=s.yr;$('.tell strong').textContent=s.name;$('.tell p').textContent=s.text;knob.textContent=s.b;dial.value=i;dial.setAttribute('aria-valuetext',s.b+', '+s.name);dots.forEach((d,j)=>d.classList.toggle('past',j<=i));window.nav?.refresh()}
+/* the words keep the height of the longest stop, so the pill stays under the thumb when the story moves on */
+const tell=$('.tell'),steady=()=>{const c=tell.cloneNode(true);c.style.cssText=`position:absolute;visibility:hidden;min-height:0;left:0;width:${tell.offsetWidth}px`;c.removeAttribute('aria-live');tell.parentNode.append(c);let h=0;for(const s of S){c.querySelector('.yr').textContent=s.yr;c.querySelector('strong').textContent=s.name;c.querySelector('p').textContent=s.text;h=Math.max(h,c.offsetHeight)}c.remove();tell.style.minHeight=innerWidth<1000?h+'px':''};
+const size=()=>{steady();W=cv.clientWidth;Ht=cv.clientHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=Ht*d;draw()};
 const watch=new ResizeObserver(size);watch.observe(cv);document.fonts?.load('700 20px Archivo').then(size);
 let seen=false;const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(e[0].intersectionRatio>.5&&!started&&!still){started=true;on=true;face()}},{threshold:[0,.55]});eye.observe(cv);
 const tick=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(on&&seen){T+=dt;if(T>=END){T=END;on=false;face()}side();draw()}requestAnimationFrame(tick)};
